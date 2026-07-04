@@ -49,7 +49,7 @@ def read_talk(talk_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Talk not found")
     return db_talk
 
-@app.post("/venues/", response_model=schemas.Venue, status_code=status.HTTP_201_CREATED)
+@app.post("/venues/", response_model=schemas.Venue)
 def create_venue(venue: schemas.VenueCreate, db: Session = Depends(get_db)):
     db_venue = models.Venue(**venue.dict())   # or venue.model_dump() for Pydantic v2
     db.add(db_venue)
