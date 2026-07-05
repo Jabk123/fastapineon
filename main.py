@@ -80,3 +80,12 @@ def update_venue(venue_id: int, venue_update: schemas.VenueCreate, db: Session =
     db.commit()
     db.refresh(db_venue)
     return db_venue
+
+@app.delete("/venues/{venue_id}")
+def delete_venue(venue_id: int, db: Session = Depends(get_db)):
+    db_venue = db.query(models.Venue).filter(models.Venue.id == venue_id).first()
+    if db_venue is None:
+        raise HTTPException(status_code=404, detail="Venue not found")
+    db.delete(db_venue)
+    db.commit()
+    return None
